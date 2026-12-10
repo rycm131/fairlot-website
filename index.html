@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FAIRLOT</title>
+<meta name="claude:search" content="FAIRLOT resale price scanner app website, snap a photo to see what an item sells for, list directly to resale sites like eBay">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Snap a photo of anything you want to sell. FAIRLOT tells you what it is, what it sells for and where. List directly to resale sites like eBay.">
+<meta property="og:title" content="FAIRLOT. Any item, At any location, Anywhere in the world.">
+<meta property="og:description" content="Snap a photo of anything you want to sell. FAIRLOT tells you what it is, what it sells for and where.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Palette "Thrift Ledger": cream paper, deep ink, bottle green */
+:root{
+  --cream:#F3EFE6; --paper:#FBF9F4; --ink:#1A1814; --ink-2:#4A463F; --muted:#7A746A;
+  --green:#1F6B4A; --green-deep:#164F37; --line:#DDD6C8;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(243,239,230,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.wordmark{font-family:var(--sans);font-weight:600;letter-spacing:.38em;font-size:15px;text-decoration:none;padding-left:.38em}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a.text{text-decoration:none;font-size:14px;color:var(--ink-2);letter-spacing:.02em}
+.nav-links a.text:hover{color:var(--ink)}
+
+/* Official Apple App Store badge (used once, unaltered) and text buttons */
+.as-link{display:inline-block;line-height:0;padding:0}
+.as-badge{display:block;width:180px;height:auto}
+.pill{display:inline-flex;align-items:center;background:var(--ink);color:var(--cream);text-decoration:none;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:500;letter-spacing:.01em;transition:background .2s}
+.pill:hover{background:var(--green)}
+.pill.light{background:var(--cream);color:var(--ink);padding:16px 30px;font-size:16px}
+.pill.light:hover{background:#fff}
+
+/* Hero */
+.hero{padding:96px 0 72px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:34px}
+.slogan{font-family:var(--serif);font-weight:400;font-size:clamp(46px,8.4vw,118px);line-height:1.0;letter-spacing:-.02em}
+.slogan span{display:block}
+.slogan em{font-style:italic;color:var(--green)}
+.hero-foot{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-top:56px}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:var(--ink-2);max-width:520px}
+.lede.strong{margin-top:14px;color:var(--ink);font-weight:500}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-self:end}
+.fine{font-size:13.5px;color:var(--muted)}
+
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:76px}
+.triptych figure,.gallery figure{position:relative;overflow:hidden;border-radius:4px;background:#ddd}
+.triptych img,.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.triptych figure:hover img,.gallery figure:hover img{transform:scale(1.03)}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;color:#fff;font-size:13px;letter-spacing:.06em;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0))}
+figcaption b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:22px;letter-spacing:0;margin-bottom:2px}
+
+/* Ink band */
+.band{background:var(--ink);color:var(--cream);padding:120px 0}
+.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.band h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1.04;letter-spacing:-.015em}
+.band h2 em{color:#7FC4A0;font-style:italic}
+.band p{margin-top:28px;font-size:18px;color:#CFC8BA;max-width:460px}
+.band .shot{background:var(--cream);border-radius:6px;padding:28px 28px 18px}
+.band .shot img{border-radius:3px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+.band .note{color:#8C8578}
+
+/* Section titles */
+.section{padding:128px 0}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--green);font-weight:600}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.06;letter-spacing:-.015em;margin-top:18px;max-width:820px}
+
+/* How it works */
+.steps{margin-top:84px;display:grid;gap:110px}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.step:nth-child(even) .step-media{order:-1}
+.num{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--green);display:flex;align-items:center;gap:14px}
+.num::after{content:"";height:1px;width:56px;background:var(--green);opacity:.5}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin:18px 0 18px;letter-spacing:-.01em}
+.step p{color:var(--ink-2);max-width:470px}
+.step p + p{margin-top:14px}
+.step .lead{font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1.35}
+.step-media{display:flex;flex-direction:column;align-items:center}
+.phone{max-width:360px;width:100%}
+.phone.photo{max-width:400px;border-radius:14px}
+.places{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.places span{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;color:var(--ink-2);background:var(--paper)}
+
+/* Gallery */
+.gallery-sec{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.gallery-head p{max-width:400px;color:var(--ink-2)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+
+/* Pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:72px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:40px 34px 38px;display:flex;flex-direction:column;position:relative}
+.plan.feature{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.plan .name{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.plan.feature .name{color:#9FD2B6}
+.price{font-family:var(--serif);font-size:58px;line-height:1;margin:26px 0 6px;letter-spacing:-.02em}
+.per{font-size:14px;color:var(--muted)}
+.plan.feature .per{color:#B9B2A4}
+.plan ul{list-style:none;margin-top:30px;border-top:1px solid var(--line);padding-top:24px;display:grid;gap:12px;font-size:15.5px}
+.plan.feature ul{border-top-color:#3A362F}
+.plan li{display:flex;gap:12px;align-items:baseline}
+.plan li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--green);transform:translateY(-2px)}
+.plan.feature li::before{background:#7FC4A0}
+.tag{position:absolute;top:22px;right:22px;background:#7FC4A0;color:var(--ink);font-size:11.5px;font-weight:600;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+.plans-note{margin-top:30px;color:var(--ink-2);font-size:15px;text-align:center}
+
+/* Closing */
+.close{background:var(--green-deep);color:var(--cream);text-align:center;padding:140px 0}
+.close .slogan{font-size:clamp(40px,6.6vw,92px)}
+.close .slogan em{color:#9FD2B6}
+.close .lede{color:#CFE3D7;margin:36px auto 40px;max-width:560px}
+.close .fine{color:#9FC5B0;margin-top:16px}
+
+/* Contact */
+.contact{padding:110px 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-list{display:grid;gap:26px;margin-top:8px}
+.contact-list .label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.contact-list a,.contact-list .val{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);text-decoration:none;display:inline-block;margin-top:6px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.contact-list a:hover{border-color:var(--ink)}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:40px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer nav{display:flex;gap:28px;flex-wrap:wrap}
+footer nav a{font-size:14px;color:var(--ink-2);text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-foot{grid-template-columns:1fr;gap:32px}
+  .cta{justify-self:start}
+  .band .wrap,.step,.contact .wrap{grid-template-columns:1fr;gap:48px}
+  .step:nth-child(even) .step-media{order:0}
+  .plans{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .section{padding:96px 0}
+  .band{padding:96px 0}
+  .steps{gap:96px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .nav-links a.text{display:none}
+  .hero{padding:64px 0 56px}
+  .triptych,.gallery{grid-template-columns:1fr;gap:14px}
+  .triptych img,.gallery img{aspect-ratio:4/3}
+  .triptych{margin-top:52px}
+  .close{padding:100px 0}
+  .contact{padding:80px 0}
+  .plan{padding:34px 26px 32px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a href="#top" class="wordmark" aria-label="FAIRLOT home">FAIRLOT</a>
+    <div class="nav-links">
+      <a class="text" href="#how">How it works</a>
+      <a class="text" href="#pricing">Pricing</a>
+      <a class="text" href="mailto:support@fairlot.app">Contact us</a>
+      <a class="pill" href="https://apps.apple.com/us/app/fairlot-resale-price-scanner/id6831620837" target="_blank" rel="noopener">Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow reveal">The resale price scanner for iPhone</p>
+    <h1 class="slogan reveal">
+      <span>Any item,</span>
+      <span>At any location,</span>
+      <span><em>Anywhere in the world.</em></span>
+    </h1>
+    <div class="hero-foot">
+      <div class="reveal">
+        <p class="lede">Snap a photo of anything you want to sell. FAIRLOT tells you what it is, what it sells for and where.</p>
+        <p class="lede strong">List directly to resale sites like eBay.</p>
+      </div>
+      <div class="cta reveal">
+        <a class="as-link" href="https://apps.apple.com/us/app/fairlot-resale-price-scanner/id6831620837" target="_blank" rel="noopener" aria-label="Download FAIRLOT on the App Store"><svg xmlns="http://www.w3.org/2000/svg" class="as-badge" width="180" height="60.17" role="img" aria-label="Download on the App Store" viewBox="0 0 119.66407 40">
+  
+  <g>
+    <g>
+      <g>
+        <path d="M110.13477,0H9.53468c-.3667,0-.729,0-1.09473.002-.30615.002-.60986.00781-.91895.0127A13.21476,13.21476,0,0,0,5.5171.19141a6.66509,6.66509,0,0,0-1.90088.627A6.43779,6.43779,0,0,0,1.99757,1.99707,6.25844,6.25844,0,0,0,.81935,3.61816a6.60119,6.60119,0,0,0-.625,1.90332,12.993,12.993,0,0,0-.1792,2.002C.00587,7.83008.00489,8.1377,0,8.44434V31.5586c.00489.3105.00587.6113.01515.9219a12.99232,12.99232,0,0,0,.1792,2.0019,6.58756,6.58756,0,0,0,.625,1.9043A6.20778,6.20778,0,0,0,1.99757,38.001a6.27445,6.27445,0,0,0,1.61865,1.1787,6.70082,6.70082,0,0,0,1.90088.6308,13.45514,13.45514,0,0,0,2.0039.1768c.30909.0068.6128.0107.91895.0107C8.80567,40,9.168,40,9.53468,40H110.13477c.3594,0,.7246,0,1.084-.002.3047,0,.6172-.0039.9219-.0107a13.279,13.279,0,0,0,2-.1768,6.80432,6.80432,0,0,0,1.9082-.6308,6.27742,6.27742,0,0,0,1.6172-1.1787,6.39482,6.39482,0,0,0,1.1816-1.6143,6.60413,6.60413,0,0,0,.6191-1.9043,13.50643,13.50643,0,0,0,.1856-2.0019c.0039-.3106.0039-.6114.0039-.9219.0078-.3633.0078-.7246.0078-1.0938V9.53613c0-.36621,0-.72949-.0078-1.09179,0-.30664,0-.61426-.0039-.9209a13.5071,13.5071,0,0,0-.1856-2.002,6.6177,6.6177,0,0,0-.6191-1.90332,6.46619,6.46619,0,0,0-2.7988-2.7998,6.76754,6.76754,0,0,0-1.9082-.627,13.04394,13.04394,0,0,0-2-.17676c-.3047-.00488-.6172-.01074-.9219-.01269-.3594-.002-.7246-.002-1.084-.002Z" style="fill: #a6a6a6"/>
+        <path d="M8.44483,39.125c-.30468,0-.602-.0039-.90429-.0107a12.68714,12.68714,0,0,1-1.86914-.1631,5.88381,5.88381,0,0,1-1.65674-.5479,5.40573,5.40573,0,0,1-1.397-1.0166,5.32082,5.32082,0,0,1-1.02051-1.3965,5.72186,5.72186,0,0,1-.543-1.6572,12.41351,12.41351,0,0,1-.1665-1.875c-.00634-.2109-.01464-.9131-.01464-.9131V8.44434S.88185,7.75293.8877,7.5498a12.37039,12.37039,0,0,1,.16553-1.87207,5.7555,5.7555,0,0,1,.54346-1.6621A5.37349,5.37349,0,0,1,2.61183,2.61768,5.56543,5.56543,0,0,1,4.01417,1.59521a5.82309,5.82309,0,0,1,1.65332-.54394A12.58589,12.58589,0,0,1,7.543.88721L8.44532.875H111.21387l.9131.0127a12.38493,12.38493,0,0,1,1.8584.16259,5.93833,5.93833,0,0,1,1.6709.54785,5.59374,5.59374,0,0,1,2.415,2.41993,5.76267,5.76267,0,0,1,.5352,1.64892,12.995,12.995,0,0,1,.1738,1.88721c.0029.2832.0029.5874.0029.89014.0079.375.0079.73193.0079,1.09179V30.4648c0,.3633,0,.7178-.0079,1.0752,0,.3252,0,.6231-.0039.9297a12.73126,12.73126,0,0,1-.1709,1.8535,5.739,5.739,0,0,1-.54,1.67,5.48029,5.48029,0,0,1-1.0156,1.3857,5.4129,5.4129,0,0,1-1.3994,1.0225,5.86168,5.86168,0,0,1-1.668.5498,12.54218,12.54218,0,0,1-1.8692.1631c-.2929.0068-.5996.0107-.8974.0107l-1.084.002Z"/>
+      </g>
+      <g id="_Group_" data-name="&lt;Group&gt;">
+        <g id="_Group_2" data-name="&lt;Group&gt;">
+          <g id="_Group_3" data-name="&lt;Group&gt;">
+            <path id="_Path_" data-name="&lt;Path&gt;" d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z" style="fill: #fff"/>
+            <path id="_Path_2" data-name="&lt;Path&gt;" d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z" style="fill: #fff"/>
+          </g>
+        </g>
+        <g>
+          <path d="M42.30227,27.13965h-4.7334l-1.13672,3.35645H34.42727l4.4834-12.418h2.083l4.4834,12.418H43.438ZM38.0591,25.59082h3.752l-1.84961-5.44727h-.05176Z" style="fill: #fff"/>
+          <path d="M55.15969,25.96973c0,2.81348-1.50586,4.62109-3.77832,4.62109a3.0693,3.0693,0,0,1-2.84863-1.584h-.043v4.48438h-1.8584V21.44238H48.4302v1.50586h.03418a3.21162,3.21162,0,0,1,2.88281-1.60059C53.645,21.34766,55.15969,23.16406,55.15969,25.96973Zm-1.91016,0c0-1.833-.94727-3.03809-2.39258-3.03809-1.41992,0-2.375,1.23047-2.375,3.03809,0,1.82422.95508,3.0459,2.375,3.0459C52.30227,29.01563,53.24953,27.81934,53.24953,25.96973Z" style="fill: #fff"/>
+          <path d="M65.12453,25.96973c0,2.81348-1.50586,4.62109-3.77832,4.62109a3.0693,3.0693,0,0,1-2.84863-1.584h-.043v4.48438h-1.8584V21.44238H58.395v1.50586h.03418A3.21162,3.21162,0,0,1,61.312,21.34766C63.60988,21.34766,65.12453,23.16406,65.12453,25.96973Zm-1.91016,0c0-1.833-.94727-3.03809-2.39258-3.03809-1.41992,0-2.375,1.23047-2.375,3.03809,0,1.82422.95508,3.0459,2.375,3.0459C62.26711,29.01563,63.21438,27.81934,63.21438,25.96973Z" style="fill: #fff"/>
+          <path d="M71.71047,27.03613c.1377,1.23145,1.334,2.04,2.96875,2.04,1.56641,0,2.69336-.80859,2.69336-1.91895,0-.96387-.67969-1.541-2.28906-1.93652l-1.60937-.3877c-2.28027-.55078-3.33887-1.61719-3.33887-3.34766,0-2.14258,1.86719-3.61426,4.51855-3.61426,2.624,0,4.42285,1.47168,4.4834,3.61426h-1.876c-.1123-1.23926-1.13672-1.9873-2.63379-1.9873s-2.52148.75684-2.52148,1.8584c0,.87793.6543,1.39453,2.25488,1.79l1.36816.33594c2.54785.60254,3.60645,1.626,3.60645,3.44238,0,2.32324-1.85059,3.77832-4.79395,3.77832-2.75391,0-4.61328-1.4209-4.7334-3.667Z" style="fill: #fff"/>
+          <path d="M83.34621,19.2998v2.14258h1.72168v1.47168H83.34621v4.99121c0,.77539.34473,1.13672,1.10156,1.13672a5.80752,5.80752,0,0,0,.61133-.043v1.46289a5.10351,5.10351,0,0,1-1.03223.08594c-1.833,0-2.54785-.68848-2.54785-2.44434V22.91406H80.16262V21.44238H81.479V19.2998Z" style="fill: #fff"/>
+          <path d="M86.065,25.96973c0-2.84863,1.67773-4.63867,4.29395-4.63867,2.625,0,4.29492,1.79,4.29492,4.63867,0,2.85645-1.66113,4.63867-4.29492,4.63867C87.72609,30.6084,86.065,28.82617,86.065,25.96973Zm6.69531,0c0-1.9541-.89551-3.10742-2.40137-3.10742s-2.40039,1.16211-2.40039,3.10742c0,1.96191.89453,3.10645,2.40039,3.10645S92.76027,27.93164,92.76027,25.96973Z" style="fill: #fff"/>
+          <path d="M96.18606,21.44238h1.77246v1.541h.043a2.1594,2.1594,0,0,1,2.17773-1.63574,2.86616,2.86616,0,0,1,.63672.06934v1.73828a2.59794,2.59794,0,0,0-.835-.1123,1.87264,1.87264,0,0,0-1.93652,2.083v5.37012h-1.8584Z" style="fill: #fff"/>
+          <path d="M109.3843,27.83691c-.25,1.64355-1.85059,2.77148-3.89844,2.77148-2.63379,0-4.26855-1.76465-4.26855-4.5957,0-2.83984,1.64355-4.68164,4.19043-4.68164,2.50488,0,4.08008,1.7207,4.08008,4.46582v.63672h-6.39453v.1123a2.358,2.358,0,0,0,2.43555,2.56445,2.04834,2.04834,0,0,0,2.09082-1.27344Zm-6.28223-2.70215h4.52637a2.1773,2.1773,0,0,0-2.2207-2.29785A2.292,2.292,0,0,0,103.10207,25.13477Z" style="fill: #fff"/>
+        </g>
+      </g>
+    </g>
+    <g id="_Group_4" data-name="&lt;Group&gt;">
+      <g>
+        <path d="M37.82619,8.731a2.63964,2.63964,0,0,1,2.80762,2.96484c0,1.90625-1.03027,3.002-2.80762,3.002H35.67092V8.731Zm-1.22852,5.123h1.125a1.87588,1.87588,0,0,0,1.96777-2.146,1.881,1.881,0,0,0-1.96777-2.13379h-1.125Z" style="fill: #fff"/>
+        <path d="M41.68068,12.44434a2.13323,2.13323,0,1,1,4.24707,0,2.13358,2.13358,0,1,1-4.24707,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C44.57522,13.99463,45.01369,13.42432,45.01369,12.44434Z" style="fill: #fff"/>
+        <path d="M51.57326,14.69775h-.92187l-.93066-3.31641h-.07031l-.92676,3.31641h-.91309l-1.24121-4.50293h.90137l.80664,3.436h.06641l.92578-3.436h.85254l.92578,3.436h.07031l.80273-3.436h.88867Z" style="fill: #fff"/>
+        <path d="M53.85354,10.19482H54.709v.71533h.06641a1.348,1.348,0,0,1,1.34375-.80225,1.46456,1.46456,0,0,1,1.55859,1.6748v2.915h-.88867V12.00586c0-.72363-.31445-1.0835-.97168-1.0835a1.03294,1.03294,0,0,0-1.0752,1.14111v2.63428h-.88867Z" style="fill: #fff"/>
+        <path d="M59.09377,8.437h.88867v6.26074h-.88867Z" style="fill: #fff"/>
+        <path d="M61.21779,12.44434a2.13346,2.13346,0,1,1,4.24756,0,2.1338,2.1338,0,1,1-4.24756,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C64.11232,13.99463,64.5508,13.42432,64.5508,12.44434Z" style="fill: #fff"/>
+        <path d="M66.4009,13.42432c0-.81055.60352-1.27783,1.6748-1.34424l1.21973-.07031v-.38867c0-.47559-.31445-.74414-.92187-.74414-.49609,0-.83984.18213-.93848.50049h-.86035c.09082-.77344.81836-1.26953,1.83984-1.26953,1.12891,0,1.76563.562,1.76563,1.51318v3.07666h-.85547v-.63281h-.07031a1.515,1.515,0,0,1-1.35254.707A1.36026,1.36026,0,0,1,66.4009,13.42432Zm2.89453-.38477v-.37646l-1.09961.07031c-.62012.0415-.90137.25244-.90137.64941,0,.40527.35156.64111.835.64111A1.0615,1.0615,0,0,0,69.29543,13.03955Z" style="fill: #fff"/>
+        <path d="M71.34816,12.44434c0-1.42285.73145-2.32422,1.86914-2.32422a1.484,1.484,0,0,1,1.38086.79h.06641V8.437h.88867v6.26074h-.85156v-.71143h-.07031a1.56284,1.56284,0,0,1-1.41406.78564C72.0718,14.772,71.34816,13.87061,71.34816,12.44434Zm.918,0c0,.95508.4502,1.52979,1.20313,1.52979.749,0,1.21191-.583,1.21191-1.52588,0-.93848-.46777-1.52979-1.21191-1.52979C72.72121,10.91846,72.26613,11.49707,72.26613,12.44434Z" style="fill: #fff"/>
+        <path d="M79.23,12.44434a2.13323,2.13323,0,1,1,4.24707,0,2.13358,2.13358,0,1,1-4.24707,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C82.12453,13.99463,82.563,13.42432,82.563,12.44434Z" style="fill: #fff"/>
+        <path d="M84.66945,10.19482h.85547v.71533h.06641a1.348,1.348,0,0,1,1.34375-.80225,1.46456,1.46456,0,0,1,1.55859,1.6748v2.915H87.605V12.00586c0-.72363-.31445-1.0835-.97168-1.0835a1.03294,1.03294,0,0,0-1.0752,1.14111v2.63428h-.88867Z" style="fill: #fff"/>
+        <path d="M93.51516,9.07373v1.1416h.97559v.74854h-.97559V13.2793c0,.47168.19434.67822.63672.67822a2.96657,2.96657,0,0,0,.33887-.02051v.74023a2.9155,2.9155,0,0,1-.4834.04541c-.98828,0-1.38184-.34766-1.38184-1.21582v-2.543h-.71484v-.74854h.71484V9.07373Z" style="fill: #fff"/>
+        <path d="M95.70461,8.437h.88086v2.48145h.07031a1.3856,1.3856,0,0,1,1.373-.80664,1.48339,1.48339,0,0,1,1.55078,1.67871v2.90723H98.69v-2.688c0-.71924-.335-1.0835-.96289-1.0835a1.05194,1.05194,0,0,0-1.13379,1.1416v2.62988h-.88867Z" style="fill: #fff"/>
+        <path d="M104.76125,13.48193a1.828,1.828,0,0,1-1.95117,1.30273A2.04531,2.04531,0,0,1,100.73,12.46045a2.07685,2.07685,0,0,1,2.07617-2.35254c1.25293,0,2.00879.856,2.00879,2.27V12.688h-3.17969v.0498a1.1902,1.1902,0,0,0,1.19922,1.29,1.07934,1.07934,0,0,0,1.07129-.5459Zm-3.126-1.45117h2.27441a1.08647,1.08647,0,0,0-1.1084-1.1665A1.15162,1.15162,0,0,0,101.63527,12.03076Z" style="fill: #fff"/>
+      </g>
+    </g>
+  </g>
+</svg></a>
+        <p class="fine">Free on iPhone. 10 free scans, no account needed.</p>
+      </div>
+    </div>
+
+    <div class="triptych">
+      <figure class="reveal"><img src="img/thrift-rack.jpg" alt="A shopper scans a denim jacket with FAIRLOT at a thrift store rack" width="900" height="1082"><figcaption><b>The thrift rack</b>Clothing</figcaption></figure>
+      <figure class="reveal"><img src="img/flea-market.jpg" alt="A shopper scans a red toy truck with FAIRLOT at an outdoor flea market" width="900" height="1082"><figcaption><b>The flea market</b>Toys</figcaption></figure>
+      <figure class="reveal"><img src="img/card-show.jpg" alt="A collector scans a graded sports card with FAIRLOT at a card show" width="900" height="1082"><figcaption><b>The card show</b>Sports cards</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>The tag says $8.<br><em>It's worth $65.</em></h2>
+      <p>Before you buy, know what it sells for. FAIRLOT names the item and shows a typical resale price, so you can spot the deal on the shelf.</p>
+    </div>
+    <div class="reveal">
+      <div class="shot"><img src="img/tag-8-worth-65.jpg" alt="An item with an $8 price tag next to a FAIRLOT result showing a typical resale price of $65" width="900" height="1200"></div>
+      <p class="note">Example. Real scan from the app. Prices are estimates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="kicker reveal">How it works</p>
+    <h2 class="h2 reveal">Three steps from the shelf to sold.</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="reveal">
+          <p class="num">One</p>
+          <h3>Point and snap.</h3>
+          <p>Take a photo of anything you find. Clothes, toys, sports cards, vases, typewriters, anything at all.</p>
+          <div class="places"><span>Thrift stores</span><span>Garage sales</span><span>Flea markets</span><span>Card shows</span><span>Your own closet</span></div>
+        </div>
+        <div class="step-media reveal">
+          <img class="phone photo" src="img/point-and-snap.jpg" alt="A shopper points an iPhone at a row of vases at an outdoor sale" width="800" height="1158" loading="lazy">
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="reveal">
+          <p class="num">Two</p>
+          <h3>Know what it sells for.</h3>
+          <p>FAIRLOT names the item and shows a typical resale price with a low to high range. See real sold and asking listings by marketplace, and tap through to any of them.</p>
+          <p>You also get selling tips, so you know how to price it and where it moves best.</p>
+        </div>
+        <div class="step-media reveal">
+          <img class="phone" src="img/screen-price.jpg" alt="FAIRLOT on iPhone showing an item's typical resale price and range" width="720" height="1358" loading="lazy">
+          <p class="note">Example. Real scan from the app. Prices are estimates.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="reveal">
+          <p class="num">Three</p>
+          <h3>List it.</h3>
+          <p class="lead">List directly to resale sites like eBay.</p>
+          <p>Connect your eBay account once and post from FAIRLOT. It picks the category and fills in the item details, and nothing posts until you tap Post to eBay and confirm.</p>
+          <p>Selling on Poshmark, Mercari, Depop or Vinted? FAIRLOT writes the title, description, condition and details for you to paste in.</p>
+        </div>
+        <div class="step-media reveal">
+          <img class="phone" src="img/screen-ebay.jpg" alt="FAIRLOT on iPhone ready to post a listing to eBay" width="720" height="1439" loading="lazy">
+          <p class="note">eBay posting works with eBay US seller accounts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery-sec">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <p class="kicker reveal">Anything you find</p>
+        <h2 class="h2 reveal">If you can photograph it, you can price it.</h2>
+      </div>
+      <p class="reveal">From a yard sale vase to a vintage typewriter, FAIRLOT works on any item, wherever you happen to find it.</p>
+    </div>
+    <div class="gallery">
+      <figure class="reveal"><img src="img/yard-sale.jpg" alt="A shopper scans a set of vases with FAIRLOT at an outdoor sale" width="900" height="1163" loading="lazy"><figcaption><b>The yard sale</b>Home decor</figcaption></figure>
+      <figure class="reveal"><img src="img/garage-sale.jpg" alt="A shopper scans a vintage typewriter with FAIRLOT at a garage sale" width="900" height="1163" loading="lazy"><figcaption><b>The garage sale</b>Vintage</figcaption></figure>
+      <figure class="reveal"><img src="img/vintage-shop.jpg" alt="A shopper scans a vase with FAIRLOT in a vintage shop" width="900" height="1163" loading="lazy"><figcaption><b>The vintage shop</b>Collectibles</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <p class="kicker reveal">Pricing</p>
+    <h2 class="h2 reveal">Start free. Go Pro when you're ready.</h2>
+    <div class="plans">
+      <div class="plan reveal">
+        <p class="name">Free</p>
+        <p class="price">$0</p>
+        <p class="per">to get started</p>
+        <ul><li>10 free scans</li><li>No account needed</li><li>Prices, ranges and real listings</li></ul>
+      </div>
+      <div class="plan reveal">
+        <p class="name">Pro Monthly</p>
+        <p class="price">$9.99</p>
+        <p class="per">a month</p>
+        <ul><li>300 scans a month</li><li>One week free trial for new subscribers</li><li>Cancel any time</li></ul>
+      </div>
+      <div class="plan feature reveal">
+        <span class="tag">Save 17%</span>
+        <p class="name">Pro Yearly</p>
+        <p class="price">$99</p>
+        <p class="per">a year, just $8.25 a month</p>
+        <ul><li>300 scans a month</li><li>One week free trial for new subscribers</li><li>Cancel any time</li></ul>
+      </div>
+    </div>
+    <p class="plans-note reveal">Both plans start with a one week free trial for new subscribers. Cancel any time in your iPhone Settings.</p>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2 class="slogan reveal"><span>Any item,</span><span>At any location,</span><span><em>Anywhere in the world.</em></span></h2>
+    <p class="lede reveal">Your next great find is already out there. Know what it's worth before you buy it.</p>
+    <div class="reveal">
+      <a class="pill light" href="https://apps.apple.com/us/app/fairlot-resale-price-scanner/id6831620837" target="_blank" rel="noopener">Get FAIRLOT for iPhone</a>
+      <p class="fine">Free on iPhone. 10 free scans, no account needed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Contact us</p>
+      <h2 class="h2">We'd love to hear from you.</h2>
+    </div>
+    <div class="contact-list reveal">
+      <div><p class="label">Support and questions</p><a href="mailto:support@fairlot.app">support@fairlot.app</a></div>
+      <div><p class="label">Follow along</p><a href="https://www.instagram.com/fairlot.app/" target="_blank" rel="noopener">@fairlot.app on Instagram</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="wordmark">FAIRLOT</a>
+    <nav>
+      <a href="https://fairlot.ryan-ed2.workers.dev/privacy" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://fairlot.ryan-ed2.workers.dev/terms" target="_blank" rel="noopener">Terms</a>
+      <a href="mailto:support@fairlot.app">Contact us</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('.nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
